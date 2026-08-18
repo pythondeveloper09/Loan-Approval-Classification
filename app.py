@@ -16,7 +16,7 @@ with col1:
     married = st.selectbox('Married',['Yes','No'])
     dependents = st.slider('Dependents',0,3,2)
     education = st.selectbox('Education',['Graduate','Not Graduate'])
-    self_employed = st.selectbox('Self Employed',['Yes''No'])
+    self_employed = st.selectbox('Self Employed',['Yes','No'])
 
 with col2:
     app_income = st.number_input('Applicant Income',1025,32541,2500)
@@ -58,4 +58,8 @@ test_df = pd.DataFrame(test_data,columns=['Gender', 'Married', 'Dependents', 'Ed
 st.write(test_data)
 
 if st.button('Predict Loan Status'):
-    st.write(f'Prediction {model.predict(test_df)}')
+    pred = model.predict(test_df)[0]
+    if pred == 'N':
+        st.warning(f'Prediction => {pred} - Loan Rejected')
+    else:
+        st.warning(f'Prediction => {pred} - Loan Rejected')
